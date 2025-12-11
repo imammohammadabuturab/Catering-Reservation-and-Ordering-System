@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin - Catering</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header>
+    <div class="brand">
+      <div class="logo">⚙️</div>
+      <h1>Admin Panel</h1>
+    </div>
+    <nav class="nav">
+      <button id="btn-admin-login" class="btn">Login Admin</button>
+      <button id="btn-admin-logout" class="btn" hidden>Logout</button>
+      <button id="btn-theme-toggle" class="btn" title="Toggle Theme">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Admin Auth Section -->
+    <section id="admin-auth" class="card slide-down">
+      <h2>Admin Login</h2>
+      <p style="color: rgba(255,255,255,0.7); margin-bottom: 24px;">Enter your admin credentials to access the dashboard.</p>
+      
+      <div>
+        <label>Admin Email</label>
+        <input id="admin-email" type="email" placeholder="admin@catering.com" />
+        
+        <label>Password</label>
+        <input id="admin-password" type="password" placeholder="Enter your password" />
+        
+        <p id="admin-msg" style="color: var(--neon-1); margin-top: 10px; font-size: 14px;"></p>
+        
+        <button id="admin-login" class="btn btn--accent" style="width: 100%; padding: 12px; margin-top: 20px;">Login to Dashboard</button>
+      </div>
+    </section>
+
+    <!-- Upload/Manage Section -->
+    <section id="upload-section" hidden class="slide-down">
+      <!-- Upload Product Form -->
+      <div class="card" style="margin-bottom: 30px;">
+        <h2>Add New Product</h2>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+          <div>
+            <label>Product Title</label>
+            <input id="prod-title" type="text" placeholder="e.g., Veg Platter" />
+          </div>
+          
+          <div>
+            <label>Price (₹)</label>
+            <input id="prod-price" type="number" placeholder="450" />
+          </div>
+        </div>
+        
+        <label>Description</label>
+        <textarea id="prod-desc" placeholder="Describe your product..." style="resize: vertical; height: 80px;"></textarea>
+        
+        <label>Product Image</label>
+        <input id="prod-image" type="file" accept="image/*" />
+        
+        <button id="btn-upload-prod" class="btn btn--accent" style="width: 100%; margin-top: 16px; padding: 12px;">Upload Product</button>
+      </div>
+
+      <!-- Products List -->
+      <div class="card" style="margin-bottom: 30px;">
+        <h2>Products</h2>
+        <div id="admin-products" class="products-grid"></div>
+      </div>
+
+      <!-- Orders List -->
+      <div class="card">
+        <h2>Recent Orders</h2>
+        <div id="admin-orders"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

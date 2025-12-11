@@ -1,0 +1,153 @@
+<!-- Tailwind CDN (for development) -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Optional: quick config for custom colors -->
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          neonCyan: '#7cf6ff',
+          neonPink: '#b86eff',
+          darkBg: '#0b0f13',
+          glass: 'rgba(255,255,255,0.04)'
+        },
+      }
+    }
+  }
+</script>
+<!-- Header -->
+<header class="bg-gradient-to-r from-slate-900 to-slate-800 text-white rounded-lg p-4 shadow-lg">
+  <div class="container mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-neonCyan/20 to-neonPink/20 flex items-center justify-center text-neonCyan font-bold">CG</div>
+      <h1 class="text-lg font-semibold">Catering Reservation & Ordering</h1>
+    </div>
+    <div class="flex items-center gap-2">
+      <button id="btn-show-login" class="px-3 py-2 rounded-md bg-white text-slate-900">Login</button>
+      <button id="btn-show-products" class="px-3 py-2 rounded-md bg-gradient-to-r from-neonCyan to-neonPink text-slate-900 font-semibold">Products</button>
+      <button id="btn-cart" class="px-3 py-2 rounded-md border border-white/10">Cart (<span id="cart-count">0</span>)</button>
+    </div>
+  </div>
+</header>
+
+<!-- Product card (Tailwind) -->
+<div class="max-w-xs bg-slate-900 rounded-xl border border-white/5 overflow-hidden transform transition hover:-translate-y-3">
+  <img class="w-full h-36 object-cover" src="assets/placeholder.png" alt="product">
+  <div class="p-4">
+    <h3 class="text-white text-sm font-semibold">Veg Platter</h3>
+    <p class="text-white/70 text-sm mt-1">Delicious assorted veg platter for parties</p>
+    <div class="mt-3 flex items-center justify-between">
+      <div class="text-neonCyan font-bold">₹ 450</div>
+      <div class="flex gap-2">
+        <button class="px-3 py-1 rounded-md bg-white/5 text-white text-sm">Details</button>
+        <button class="px-3 py-1 rounded-md bg-gradient-to-r from-neonCyan to-neonPink text-slate-900 font-semibold">Add</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart panel card (Tailwind) -->
+<div class="p-4 bg-slate-900 rounded-lg border border-white/5 shadow-sm">
+  <h4 class="text-white font-semibold">Your Cart</h4>
+  <div class="mt-3 space-y-3">
+    <div class="flex items-center gap-3">
+      <img class="w-14 h-14 rounded-md object-cover" src="assets/placeholder.png" />
+      <div class="flex-1">
+        <div class="text-white text-sm">Veg Platter</div>
+        <div class="text-white/70 text-xs">₹450 x 2</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button class="w-8 h-8 rounded-md bg-white/5">-</button>
+        <button class="w-8 h-8 rounded-md bg-white/5">+</button>
+      </div>
+    </div>
+  </div>
+  <div class="mt-4 text-right">
+    <div class="font-bold text-neonCyan">Total: ₹900</div>
+    <button class="mt-3 px-4 py-2 rounded-md bg-gradient-to-r from-neonCyan to-neonPink text-slate-900 font-semibold">Checkout</button>
+  </div>
+</div>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Catering Reservation & Ordering</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header>
+    <div class="brand">
+      <div class="logo">CG</div>
+      <h1>Catering Reservation</h1>
+    </div>
+    <nav class="nav">
+      <button id="btn-show-login" class="btn">Login / Register</button>
+      <button id="btn-show-products" class="btn btn--accent" hidden>Browse Menu</button>
+      <button id="btn-cart" class="btn">
+        <span>🛒 Cart</span>
+        <span id="cart-count">0</span>
+      </button>
+      <button id="btn-logout" class="btn" hidden>Logout</button>
+      <button id="btn-profile" class="btn" hidden>My Profile</button>
+      <button id="btn-theme-toggle" class="btn" title="Toggle Theme">🌙</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Auth Section -->
+    <section id="auth-section" class="card slide-down">
+      <h2>Welcome to Catering Reservation</h2>
+      <p style="color: rgba(255,255,255,0.7); margin-bottom: 24px;">Sign in or create an account to browse our menu and place orders.</p>
+      
+      <div>
+        <label>Email Address</label>
+        <input id="email" type="email" placeholder="your@email.com" />
+        
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Enter your password" />
+        
+        <p id="auth-msg" style="color: var(--neon-1); margin-top: 10px; font-size: 14px;"></p>
+        
+        <div style="display: flex; gap: 10px; margin-top: 20px;">
+          <button id="btn-login" class="btn btn--accent" style="flex: 1;">Login</button>
+          <button id="btn-register" class="btn" style="flex: 1;">Create Account</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products-section" hidden class="slide-down">
+      <h2>Our Menu</h2>
+      <div id="products-list" class="products-grid"></div>
+    </section>
+
+    <!-- Cart Section -->
+    <section id="cart-section" hidden class="card slide-down">
+      <h2>Shopping Cart</h2>
+      <div class="layout">
+        <div id="cart-list" class="cart"></div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="cart total" style="color: var(--neon-1);">
+            Total: ₹<span id="total-amount">0</span>
+          </div>
+          <button id="btn-place-order" class="btn btn--accent" style="width: 100%; padding: 14px; font-size: 16;">Place Order</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section id="profile-section" hidden class="slide-down">
+      <h2>My Profile</h2>
+      <div id="profile-info" class="card" style="margin-bottom: 20px;"></div>
+      
+      <h3>My Orders</h3>
+      <div id="my-orders" class="card"></div>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
