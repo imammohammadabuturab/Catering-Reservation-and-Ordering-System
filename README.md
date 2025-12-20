@@ -4,12 +4,12 @@
 ![Platform](https://img.shields.io/badge/Platform-Web-blue)
 ![Tech](https://img.shields.io/badge/Stack-HTML%20|%20CSS%20|%20JS%20|%20Firebase-orange)
 
-A web-based catering reservation and ordering platform that allows users to browse catering items, place orders, and manage their profiles, while enabling administrators to manage products and orders efficiently.
+> A web-based catering reservation and ordering application that enables users to browse catering items, add them to cart, and place orders online, while allowing administrators to manage products and view orders efficiently.
 
-**Developed as part of an internship under Unified Mentor.**
+**Developed as part of an internship program under Unified Mentor.**
 
-## 🔗 Live Demo
-👉 **[View Live Project (Firebase Hosting)](https://catering-app-ea049.web.app/)**
+## 🔗 Live Application
+👉 **[View Live Demo (Firebase Hosting)](https://catering-app-ea049.web.app/)**
 
 ---
 
@@ -17,9 +17,10 @@ A web-based catering reservation and ordering platform that allows users to brow
 - [Project Overview](#-project-overview)
 - [Problem Statement](#-problem-statement)
 - [Key Features](#-key-features)
+- [System Modules](#-system-modules)
 - [Tech Stack](#-tech-stack)
-- [System Architecture](#-system-architecture)
 - [How to Run Locally](#-how-to-run-locally)
+- [Optimization & Testing](#-optimization--testing)
 - [Future Enhancements](#-future-enhancements)
 - [Author](#-author)
 
@@ -28,53 +29,56 @@ A web-based catering reservation and ordering platform that allows users to brow
 ## 🧐 Project Overview
 * **Domain:** Food / E-commerce
 * **Difficulty Level:** Easy
-* **Context:** Internship Project (Unified Mentor)
+* **Technologies:** HTML, CSS, JavaScript, Firebase
 
-This project focuses on building a real-world, modular, and maintainable web application using Firebase. It serves as a bridge between catering businesses and customers, particularly in areas where digital adoption for traditional services is low.
+This project focuses on building a secure, modular, and maintainable web application. It serves as a digital bridge for catering services, specifically aimed at solving the lack of online presence for traditional catering businesses in rural areas.
 
 ### Objectives
-* To develop a secure and user-friendly catering ordering platform.
-* To enable online product browsing and ordering.
-* To provide admin control over product and order management.
-* To implement authentication and database services using Firebase.
+* To develop a secure online catering reservation portal.
+* To enable users to browse products and place orders securely.
+* To provide administrators with tools to upload and manage products.
+* To implement full-stack features (Auth, Database, Hosting) using Firebase.
 
 ---
 
 ## ❓ Problem Statement
-Catering businesses, especially in rural areas, face challenges in promoting and selling their services online. There is a need for a digital platform that allows users to securely browse catering products, place orders, and manage reservations using web or mobile devices, while also promoting traditional Indian catering services.
+Catering services, especially in rural areas, face challenges in promoting and selling their offerings online. There is a need for a digital platform that allows users to securely browse catering products, place orders, and manage their profiles using web or mobile devices, while also supporting the promotion of traditional Indian catering services.
 
 ---
 
 ## ✨ Key Features
+* **Secure Authentication:** User and Admin login powered by Firebase Auth.
+* **Product Listing:** Dynamic display of catering items with images and pricing.
+* **Cart Management:** Add/Remove items and calculate totals.
+* **Order Placement:** Seamless checkout process.
+* **Role-Based Access:** Distinct features for Admins vs. Users.
+* **Action Logging:** Important user actions are logged for traceability.
+* **Responsive Design:** Works on web and mobile devices.
+
+---
+
+## 📱 System Modules
 
 ### 👤 User Module
-* **Secure Registration & Login:** Powered by Firebase Authentication.
-* **Browse Products:** View catering items with price details.
-* **Cart System:** Add products to cart and manage selections.
-* **Order Placement:** Place orders and view order history.
-* **Profile Management:** Update user details.
+1.  **Register & Login:** Secure account creation.
+2.  **Browse Products:** View available catering menu.
+3.  **Cart:** Add products to the shopping cart.
+4.  **Order:** Place orders and view order history.
+5.  **Profile:** Manage user details.
 
 ### 🛡️ Admin Module
-* **Product Management:** Upload and manage catering product details (images, prices, descriptions).
-* **Order Management:** View customer orders in real-time.
-* **Authentication:** Secure login for administrators.
+1.  **Dashboard Access:** Secure login for admins.
+2.  **Product Management:** Upload new catering items with details.
+3.  **Order Management:** View incoming customer orders.
+4.  **Inventory Control:** Manage product information.
 
 ---
 
 ## 🛠 Tech Stack
-* **Frontend:** HTML, CSS, JavaScript
+* **Frontend:** HTML5, CSS3, JavaScript (ES6+)
 * **Authentication:** Firebase Authentication
 * **Database:** Firebase Firestore / Realtime Database
 * **Hosting:** Firebase Hosting
-
----
-
-## 🏗 System Architecture
-The application follows a modular structure to ensure safety, maintainability, and portability.
-1.  **Frontend:** Handles UI and user interaction.
-2.  **Firebase Auth:** Handles Identity management.
-3.  **Firestore:** Stores product data, user profiles, and order history.
-4.  **Hosting:** Serves the application globally.
 
 ---
 
@@ -82,53 +86,67 @@ The application follows a modular structure to ensure safety, maintainability, a
 
 ### Prerequisites
 * Git installed on your machine.
-* A Firebase project created in the [Firebase Console](https://console.firebase.google.com/).
+* A Code Editor (VS Code recommended).
+* A Firebase Project set up in the [Firebase Console](https://console.firebase.google.com/).
 
 ### Installation Steps
 
 1.  **Clone the repository**
     ```bash
-    git clone [https://github.com/your-username/catering-system.git](https://github.com/your-username/catering-system.git)
-    cd catering-system
+    git clone [https://github.com/imammohammadabuturab/Catering-Reservation-and-Ordering-System.git](https://github.com/imammohammadabuturab/Catering-Reservation-and-Ordering-System.git)
     ```
 
-2.  **Configure Firebase**
-    * Create a file named `firebase-config.js` (or locate the existing configuration file).
-    * Paste your specific Firebase SDK credentials:
+2.  **Navigate to the project folder**
+    ```bash
+    cd Catering-Reservation-and-Ordering-System
+    ```
+
+3.  **Configure Firebase**
+    * Open the JavaScript files where Firebase is initialized.
+    * Replace the `firebaseConfig` object with your own credentials from the Firebase Console:
     ```javascript
     const firebaseConfig = {
       apiKey: "YOUR_API_KEY",
       authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
       projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.appspot.com",
-      messagingSenderId: "YOUR_SENDER_ID",
-      appId: "YOUR_APP_ID"
+      // ...other config keys
     };
     ```
 
-3.  **Run the Project**
-    * Simply open `index.html` in your web browser.
-    * **OR** (Recommended) serve it using a local server (like Live Server in VS Code) to avoid CORS issues.
+4.  **Run the Project**
+    * Open `index.html` in your browser.
+    * *Tip:* Use "Live Server" extension in VS Code for better performance.
 
 ---
 
-## 🧪 Testing & Evaluation
-* **Code Quality:** Modular, readable, and maintainable code structure.
-* **Database Integration:** Successfully handles real-time data for orders.
-* **Logging:** User actions are logged for traceability.
-* **Deployment:** Live and functional on Firebase Hosting.
+## ⚙️ Optimization & Testing
+The system is designed with a **modular code structure** ensuring separation of UI and logic. Reusable JavaScript functions are used to ensure maintainability and portability across operating systems.
+
+**Testing Scenarios Covered:**
+* ✅ User registration and login validation.
+* ✅ Product loading and cart functionality.
+* ✅ Order placement and retrieval.
+* ✅ Admin product upload and order viewing.
 
 ---
 
 ## 🔮 Future Enhancements
-* [ ] **Payment Gateway Integration:** Allow real-time payments.
-* [ ] **Order Status Tracking:** Visual tracking (Confirmed -> Preparing -> Delivered).
-* [ ] **Admin Dashboard:** Analytics and sales charts.
-* [ ] **UI Upgrade:** Implementation of a framework like Bootstrap or Tailwind CSS.
+* [ ] **Payment Gateway:** Integration for online payments.
+* [ ] **Order Tracking:** Real-time status updates (Confirmed, Delivered).
+* [ ] **Admin Analytics:** Dashboard for sales trends.
+* [ ] **UI Overhaul:** Integration of modern frameworks like Bootstrap or Tailwind.
 
 ---
+## Screenshorts
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/46fd793b-56c9-4b1f-80ff-1b406fb8b0ae" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8e20a537-a8f5-4194-838f-2d6e34b1e1bf" />
+
+
+---
+
 
 ## 👨‍💻 Author
 
 **Imam Mohammad Abuturab**
-* *Intern – Web Development @ Unified Mentor*
+* *Web Development Intern @ Unified Mentor*
+* [GitHub Profile](https://github.com/imammohammadabuturab)
